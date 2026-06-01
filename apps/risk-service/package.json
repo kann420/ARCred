@@ -1,0 +1,22 @@
+{
+  "name": "@arcred/risk-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "npm run build && node dist/src/server.js",
+    "start": "node dist/src/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/risk-service.test.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.51.3",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/node": "^12.20.55",
+    "typescript": "^5.9.3"
+  }
+}

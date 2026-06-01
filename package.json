@@ -1,0 +1,41 @@
+{
+  "name": "arcred",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace @arcred/web run dev",
+    "dev:risk": "npm --workspace @arcred/risk-service run dev",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "forge:test": "npm --workspace @arcred/contracts run test",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "arc:testnet": "node scripts/arc-testnet-notes.mjs",
+    "demo:contracts": "powershell -ExecutionPolicy Bypass -File scripts/local-contract-demo.ps1",
+    "e2e:testnet": "tsx scripts/arc-testnet-e2e.ts"
+  },
+  "dependencies": {
+    "@circle-fin/adapter-viem-v2": "^1.11.2",
+    "@circle-fin/app-kit": "^1.7.0",
+    "viem": "^2.51.3",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "^16.0.5",
+    "next": "^16.0.5",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.14"
+  }
+}
